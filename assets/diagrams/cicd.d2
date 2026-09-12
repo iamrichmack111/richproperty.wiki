@@ -1,0 +1,39 @@
+direction: right
+
+developer: Developer { shape: person }
+git: Git Push
+
+actions: GitHub Actions {
+  ci: CI {
+    python: Python Compile
+    templates: Jinja Validation
+    js: Playwright JS
+    shell: Shell Validation
+    compose: Compose Validation
+    image: Docker Build
+  }
+
+  security: CodeQL
+
+  container: Container {
+    buildx: Docker Buildx
+    amd64: linux/amd64
+    arm64: linux/arm64
+  }
+
+  release: Release
+}
+
+ghcr: GitHub Container Registry
+release_asset: GitHub Release
+repo: GitHub Repository
+
+developer -> git -> repo
+repo -> actions.ci
+repo -> actions.security
+repo -> actions.container
+repo -> actions.release
+actions.container -> ghcr
+actions.container.buildx -> actions.container.amd64
+actions.container.buildx -> actions.container.arm64
+actions.release -> release_asset

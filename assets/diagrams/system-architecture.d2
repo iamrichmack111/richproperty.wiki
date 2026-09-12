@@ -1,0 +1,50 @@
+direction: right
+
+user: Acquisition Researcher { shape: person }
+
+browser: RichProperty UI {
+  dashboard: Dashboard
+  gis: GIS Explorer
+  property: Property Detail
+  offers: Offer Builder
+}
+
+api: FastAPI {
+  scanner: County Scanner
+  scoring: Acquisition Engine
+  comps: Comp Engine
+  maps: Geometry Service
+}
+
+db: PostgreSQL {
+  properties: Property Records
+  sync: Sync State
+}
+
+redis: Redis / RQ
+
+workers: Background Services {
+  worker: Worker
+  refresher: County Refresher
+}
+
+county: Official County GIS {
+  fulton: Fulton County
+  dekalb: DeKalb County
+  gwinnett: Gwinnett County
+}
+
+external: External Mapping {
+  osm: OpenStreetMap
+  google: Google Maps Web
+}
+
+user -> browser
+browser -> api
+api -> db
+api -> redis
+redis -> workers
+workers -> county
+api -> county
+browser.gis -> external.osm
+browser.property -> external.google

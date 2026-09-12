@@ -1,0 +1,33 @@
+direction: down
+
+records: Official County Records
+normalize: Normalize Property Data
+
+classify: Asset Classification {
+  land: Land
+  house: Houses
+  other: Other
+}
+
+ownership: Ownership Signals
+
+score: Acquisition Scoring {
+  motivation: Motivation
+  value: Value
+  fit: Property Fit
+  confidence: Data Confidence
+}
+
+gis: GIS Spatial Research
+peers: Geographic Valuation Peers
+diligence: Human Due Diligence
+
+strategy: Offer Strategy {
+  aggressive: Aggressive
+  balanced: Balanced
+  competitive: Competitive
+}
+
+decision: Human Acquisition Decision
+
+records -> normalize -> classify -> ownership -> score -> gis -> peers -> diligence -> strategy -> decision
